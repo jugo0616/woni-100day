@@ -13,10 +13,10 @@
   <meta property="og:site_name" content="원이의 백일잔치" />
   <meta property="og:title" content="원이의 100일잔치에 초대합니다 · 1/23(토)~24(일)" />
   <meta property="og:description" content="울산 서생 힐링하우스(독채) · 오후 4시 전 도착 · 4시 30분 시작 | 일정·숙소·복장·준비 분담 한눈에 보기" />
-  <meta property="og:image" content="https://jugo0616.github.io/woni-100day/assets/og-thumbnail.jpg?v=3" />
+  <meta property="og:image" content="https://jugo0616.github.io/woni-100day/assets/og-thumbnail.jpg?v=4" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta name="theme-color" content="#F8F5EE" />
+  <meta name="theme-color" content="#F9F5EA" />
 
   <!-- 서체: 감성 한국어 명조(Gowun Batang) + 세련된 영문 세리프(Cormorant Garamond) + 고가독성 본문(Pretendard) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,7 +27,7 @@
   <style>
     :root {
       --bg-outer: #EDE8DF;
-      --bg-paper: #F8F5EE;
+      --bg-paper: #F9F5EA;
       --bg-surface: #FFFFFF;
       --bg-tinted: #F5EFE6;
       --bg-warm-soft: #FBF4EB;
@@ -988,8 +988,8 @@
   </style>
 </head>
 <body>
-  <!-- 배경 음악 (사용자 업로드 피아노 연주곡) -->
-  <audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto" playsinline></audio>
+  <!-- 배경 음악 (자동 재생 시도 + 모바일 첫 터치 즉시 재생) -->
+  <audio id="bgmAudio" src="assets/bgm.mp3" autoplay loop preload="auto" playsinline webkit-playsinline></audio>
 
   <!-- 상단 우측 미니멀 BGM 컨트롤 -->
   <div class="bgm-dock">
@@ -1021,8 +1021,8 @@
       <div class="hero-art-frame">
         <div class="hero-art-inner">
           <img
-            src="assets/hero-pony-100day.jpg"
-            alt="말띠 아기 원이의 백일을 축하하는 귀여운 아기 말과 100일 케이크 일러스트"
+            src="assets/hero-pony-cartoon.jpg"
+            alt="말띠 아기 원이의 백일을 축하하는 귀여운 만화 그림체 아기 말 캐릭터와 100일 케이크"
             class="hero-art-img"
           />
         </div>
@@ -1339,7 +1339,7 @@
       }
     })();
 
-    // BGM 플레이어 (모바일 자동재생 제한 대응 + 부드러운 페이드인)
+    // BGM 자동 재생 (열자마자 자동 재생 시도 + 모바일 정책으로 대기 시 첫 터치/스크롤 즉시 재생)
     (function initBgm() {
       const audio = document.getElementById("bgmAudio");
       const btn = document.getElementById("bgmToggle");
@@ -1347,21 +1347,25 @@
       const hint = document.getElementById("bgmHint");
       let userPaused = false;
       let started = false;
+      let fadeTimer = null;
       let hintTimer = null;
+
+      audio.volume = 0.7;
 
       function setUiPlaying(playing) {
         btn.classList.toggle("is-playing", playing);
-        label.textContent = playing ? "ON" : "BGM";
+        label.textContent = playing ? "ON" : "OFF";
       }
 
       function fadeInAudio() {
-        audio.volume = 0;
-        let vol = 0;
-        const step = setInterval(() => {
-          vol = Math.min(0.65, vol + 0.05);
+        clearInterval(fadeTimer);
+        audio.volume = 0.15;
+        let vol = 0.15;
+        fadeTimer = setInterval(() => {
+          vol = Math.min(0.7, vol + 0.08);
           audio.volume = vol;
-          if (vol >= 0.65 || audio.paused) clearInterval(step);
-        }, 70);
+          if (vol >= 0.7 || audio.paused) clearInterval(fadeTimer);
+        }, 60);
       }
 
       function hideHint() {
@@ -1369,22 +1373,36 @@
         clearTimeout(hintTimer);
       }
 
+      function detachGestureListeners() {
+        ["pointerdown", "touchstart", "touchend", "click", "keydown", "scroll"].forEach((ev) => {
+          window.removeEventListener(ev, onFirstInteract, true);
+        });
+      }
+
       function tryPlay(isUserGesture) {
         if (userPaused && !isUserGesture) return;
+        audio.muted = false;
         const promise = audio.play();
         if (promise && typeof promise.then === "function") {
           promise.then(() => {
             started = true;
             setUiPlaying(true);
             hideHint();
+            detachGestureListeners();
             fadeInAudio();
           }).catch(() => {
             setUiPlaying(false);
             if (!isUserGesture) {
               hint.classList.add("visible");
-              hintTimer = setTimeout(hideHint, 4200);
+              clearTimeout(hintTimer);
+              hintTimer = setTimeout(hideHint, 4500);
             }
           });
+        } else {
+          started = true;
+          setUiPlaying(true);
+          hideHint();
+          detachGestureListeners();
         }
       }
 
@@ -1395,25 +1413,30 @@
           tryPlay(true);
         } else {
           userPaused = true;
+          clearInterval(fadeTimer);
           audio.pause();
           setUiPlaying(false);
           hideHint();
         }
       });
 
-      // 첫 화면 터치/클릭 시 자연스럽게 피아노 음악 시작
       function onFirstInteract() {
         if (!started && !userPaused) {
           tryPlay(true);
         }
-        window.removeEventListener("pointerdown", onFirstInteract);
-        window.removeEventListener("touchstart", onFirstInteract);
       }
 
-      window.addEventListener("pointerdown", onFirstInteract, { passive: true });
-      window.addEventListener("touchstart", onFirstInteract, { passive: true });
+      ["pointerdown", "touchstart", "touchend", "click", "keydown", "scroll"].forEach((ev) => {
+        window.addEventListener(ev, onFirstInteract, { capture: true, passive: true });
+      });
 
-      // 백그라운드 전환 시 일시정지
+      // 오디오 로드 시점·페이지 표시 시점마다 자동 재생 재시도
+      audio.addEventListener("canplay", () => { if (!started && !userPaused) tryPlay(false); }, { once: true });
+      window.addEventListener("load", () => { if (!started && !userPaused) tryPlay(false); });
+      window.addEventListener("pageshow", () => { if (!started && !userPaused) tryPlay(false); });
+      document.addEventListener("WeixinJSBridgeReady", () => { if (!started && !userPaused) tryPlay(false); });
+
+      // 백그라운드 전환 시 일시정지, 복귀 시 재개
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && !audio.paused) {
           audio.pause();
