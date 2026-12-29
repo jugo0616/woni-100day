@@ -13,7 +13,7 @@
   <meta property="og:site_name" content="원이의 100일잔치" />
   <meta property="og:title" content="🎂 원이의 100일잔치에 초대합니다 (1/23~24)" />
   <meta property="og:description" content="2027.01.23(토)~24(일) 울산 서생 힐링하우스(독채) · 오후 4시 전 도착 · 4시 30분 시작 ✨ 일정·복장·준비 분담 한눈에 보기" />
-  <meta property="og:image" content="https://jugo0616.github.io/woni-100day/assets/og-thumbnail.jpg?v=5" />
+  <meta property="og:image" content="https://jugo0616.github.io/woni-100day/assets/og-thumbnail.jpg?v=6" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="theme-color" content="#FDF9EE" />
@@ -171,17 +171,39 @@
     .hero-illus-wrap {
       width: 100%;
       max-width: 320px;
-      margin: 4px auto 12px;
+      margin: 10px auto 14px;
       position: relative;
+      background: #FFFFFF;
+      padding: 12px 12px 16px;
+      border-radius: 26px;
+      border: 2px solid #F2E6D2;
+      box-shadow: 0 10px 26px rgba(96, 73, 49, 0.1);
     }
 
     .hero-illus {
       width: 100%;
       height: auto;
       display: block;
-      border-radius: 24px;
+      border-radius: 18px;
+    }
+
+    .hero-photo-caption {
+      font-family: "Gowun Dodum", sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-top: 11px;
+      letter-spacing: -0.01em;
+    }
+
+    .monchhichi-mini {
+      width: 132px;
+      height: 132px;
+      object-fit: cover;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: block;
       mix-blend-mode: multiply;
-      animation: gentleFloat 4.2s ease-in-out infinite;
     }
 
     @keyframes gentleFloat {
@@ -955,10 +977,11 @@
 
       <div class="hero-illus-wrap">
         <img
-          src="assets/hero-monchhichi.jpg"
-          alt="왕관을 쓴 귀여운 몬치치와 100일 케이크 일러스트"
+          src="assets/woni-100day-photo.jpg"
+          alt="왕관을 쓰고 환하게 웃고 있는 우리 원이 100일 사진"
           class="hero-illus"
         />
+        <div class="hero-photo-caption">우리 원이 100일 축하해 👑💛</div>
       </div>
     </header>
 
@@ -1215,6 +1238,11 @@
     <!-- 하단 인사 & 카카오톡 공유 -->
     <footer class="footer-area">
       <div class="closing-box">
+        <img
+          src="assets/hero-monchhichi.jpg"
+          alt="원이 100일을 축하하는 귀여운 몬치치 일러스트"
+          class="monchhichi-mini"
+        />
         <p class="closing-text">
           가족들과 함께 원이의 100일을 축하할 수 있어<br />
           더욱 뜻깊고 감사한 시간입니다 💛<br />
